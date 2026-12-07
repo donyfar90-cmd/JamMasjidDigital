@@ -1,14 +1,15 @@
-# Jam Masjid Digital (Starter APK)
+# Smart Masjid
 
-Project Android Jam Masjid Digital, WebView fullscreen, pengaturan web lokal, jadwal yang dapat diedit, countdown salat berikutnya, running text, penyimpanan pengaturan lokal.
+**Sebelum mengubah atau mengupdate aplikasi, baca [PANDUAN-UPDATE.md](PANDUAN-UPDATE.md).**
+
+Display landscape seperti digital signage masjid dengan jam, countdown salat berikutnya, jadwal salat editable, background/slideshow foto, pengumuman, laporan/info, running text, serta embed YouTube.
 
 ## Build APK via GitHub Actions
-1. Upload semua isi ZIP ini ke repository GitHub (jangan upload ZIP sebagai file tunggal; extract dahulu).
-2. Tab Actions -> workflow `Build Android APK` -> Run workflow (atau push otomatis).
-3. Buka workflow selesai, download artifact `JamMasjidDigital-debug-apk`.
+Upload/replace semua file proyek ke repository, kemudian buka Actions dan jalankan workflow Build Android APK. Artifact bernama `JamMasjidDigital-debug-apk`.
 
-## Panel pengaturan lokal
-APK menjalankan server lokal port 8080. Pada perangkat yang menjalankan APK, webview membuka localhost. Untuk mengakses panel dari HP lain, kedua perangkat harus berada di Wi-Fi sama. Buka `http://IP-ANDROID:8080/admin`. Catatan: server starter ini belum menggunakan password admin; jangan gunakan pada Wi-Fi publik.
+## Panel admin lokal
+Saat APK berjalan, panel setting tersedia pada `http://IP-ANDROID:8081/admin` dari perangkat lain di jaringan Wi-Fi yang sama. Upload foto background melalui panel; slideshow dan setting disimpan lokal pada perangkat Android.
 
-## Catatan status
-Ini paket starter. Jadwal default masih jadwal contoh dan harus diubah ke jadwal resmi masjid melalui panel. Perhitungan jadwal astronomi otomatis, tanggal Hijriyah, audio adzan/qiroah, slideshow, dan mode countdown iqomah akan ditambahkan pada tahap lanjutan.
+YouTube embed memerlukan internet. Autoplay dibatasi oleh Android/WebView/YouTube, jadi video mungkin perlu ditekan Play.
+
+**Catatan:** Jadwal waktu salat dalam versi ini masih manual/editable. Verifikasi dan isi jadwal resmi masjid sebelum dipakai.

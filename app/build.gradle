@@ -1,4 +1,3 @@
-
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
@@ -12,9 +11,12 @@ android {
         applicationId 'id.jammasjid.digital'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        // Nomor versi naik otomatis di setiap build GitHub Actions
+        def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
+        versionCode 100 + build
+        versionName "1.1.${build}"
     }
+
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
